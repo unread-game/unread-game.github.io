@@ -1,0 +1,70 @@
+/* 내 수첩 */
+#notebook {
+  flex: none; width: 356px; height: calc(844px * var(--scale)); max-height: calc(100vh - 24px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #cfc7b6 transparent;
+  border-radius: 20px; padding: 22px 20px 18px; color: #2a2723;
+  background: #f4efe3 repeating-linear-gradient(to bottom, transparent 0 31px, rgba(120, 100, 70, .09) 31px 32px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .5) inset;
+  display: none;
+}
+body.playing #notebook { display: block; }
+#notebook.pulse { animation: nb-pulse .9s ease-out; }
+@keyframes nb-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 122, 77, .7), 0 30px 70px rgba(0, 0, 0, .45); } 100% { box-shadow: 0 0 0 22px rgba(255, 122, 77, 0), 0 30px 70px rgba(0, 0, 0, .45); } }
+
+.nb-head { display: flex; align-items: flex-start; justify-content: space-between; padding-bottom: 14px; border-bottom: 2px solid #2a2723; }
+.nb-head h2 { font-size: 22px; font-weight: 800; letter-spacing: -.03em; }
+.nb-head p { margin-top: 3px; font-size: 12.5px; color: #857d6f; font-weight: 550; }
+.nb-shut { display: none; padding: 8px 12px; border-radius: 12px; background: rgba(0, 0, 0, .07); font-size: 13px; font-weight: 650; }
+
+.nb-sec { margin-top: 22px; }
+.nb-sec h3 { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 800; letter-spacing: .1em; color: #857d6f; margin-bottom: 10px; }
+.nb-sec h3 em { font-style: normal; letter-spacing: 0; padding: 1px 7px; border-radius: 9px; background: rgba(0, 0, 0, .08); color: #5d564b; font-size: 11.5px; }
+
+.nb-goals { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.nb-goals li { display: flex; gap: 10px; align-items: flex-start; font-size: 14.5px; line-height: 1.45; color: #5d564b; word-break: keep-all; }
+.nb-goals i { flex: none; width: 17px; height: 17px; margin-top: 2px; border-radius: 5px; border: 1.8px solid #a39a89; }
+.nb-goals .is-cur { color: #1c1b1a; font-weight: 650; }
+.nb-goals .is-cur i { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255, 122, 77, .2); }
+.nb-goals .is-done { color: #a39a89; text-decoration: line-through; text-decoration-color: rgba(0, 0, 0, .25); }
+.nb-goals .is-done i { border-color: #a39a89; background: #a39a89 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l3 3 6-6.4' fill='none' stroke='%23f4efe3' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat; }
+
+.nb-hints { margin-top: 10px; }
+.nb-hints p { margin-bottom: 7px; padding: 9px 12px; border-radius: 11px; background: rgba(255, 255, 255, .6); font-size: 13.5px; line-height: 1.55; word-break: keep-all; }
+.nb-hints p b { display: block; font-size: 10.5px; letter-spacing: .06em; color: #c9542b; margin-bottom: 2px; }
+.nb-link { font-size: 12.5px; font-weight: 650; color: #8a6a4a; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(138, 106, 74, .4); }
+.nb-link:hover { color: #c9542b; }
+
+.nb-q { margin-bottom: 10px; padding: 14px 14px 13px; border-radius: 14px; background: #fffdf8; box-shadow: 0 1px 2px rgba(0, 0, 0, .06), 0 0 0 1px rgba(0, 0, 0, .05); }
+.nb-q-n { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: .08em; color: #c9542b; }
+.nb-q-n em { font-style: normal; letter-spacing: 0; padding: 1px 7px; border-radius: 8px; background: #e3f2ea; color: #23815a; font-size: 10.5px; }
+.nb-q-ask { margin-top: 5px; font-size: 14.5px; line-height: 1.55; font-weight: 600; word-break: keep-all; }
+.nb-btn { margin-top: 11px; padding: 9px 14px; border-radius: 11px; background: #2a2723; color: #fff; font-size: 13px; font-weight: 700; }
+.nb-btn:hover { background: #000; }
+.nb-pick-h { margin-top: 12px; font-size: 11.5px; color: #857d6f; font-weight: 650; }
+.nb-pick, .nb-clips { display: flex; flex-direction: column; gap: 6px; margin-top: 7px; }
+.nb-clip { width: 100%; display: flex; align-items: flex-start; gap: 9px; padding: 9px 10px; border-radius: 11px; background: rgba(255, 255, 255, .65); box-shadow: 0 0 0 1px rgba(0, 0, 0, .07) inset; font-size: 13.5px; line-height: 1.45; }
+button.nb-clip { transition: background .12s, box-shadow .12s; }
+button.nb-clip:hover { background: #fff; box-shadow: 0 0 0 1.5px var(--accent) inset; }
+.nb-clip.is-miss { box-shadow: 0 0 0 1.5px #d9a79a inset; animation: shake .4s; }
+.nb-clip em { flex: none; margin-top: 1px; padding: 1px 6px; border-radius: 7px; background: #efe7d6; color: #7a6f5c; font-style: normal; font-size: 10.5px; font-weight: 750; }
+.nb-clip span { flex: 1; min-width: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; word-break: break-word; }
+.nb-clip small { display: block; font-size: 11px; color: #94897a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nb-x { flex: none; width: 22px; height: 22px; border-radius: 50%; color: #a39a89; font-size: 16px; line-height: 1; display: grid; place-items: center; }
+.nb-x:hover { background: rgba(0, 0, 0, .08); color: #2a2723; }
+.nb-note { margin-top: 9px; padding: 10px 12px; border-left: 3px solid #d9a79a; background: rgba(217, 167, 154, .16); border-radius: 0 10px 10px 0; font-size: 13.5px; line-height: 1.6; word-break: keep-all; animation: toast-in2 .2s ease-out; }
+.nb-close { display: inline-block; margin-top: 8px; margin-left: 12px; }
+.nb-q .nb-hints { display: inline; }
+.nb-q .nb-hints p { margin-top: 9px; }
+.nb-ev { margin-top: 10px; padding: 9px 11px; border-radius: 10px; background: #f3ecdd; font-size: 13.5px; line-height: 1.45; }
+.nb-ev small { display: block; font-size: 11px; color: #94897a; }
+.nb-q-done { margin-top: 10px; font-size: 13.5px; line-height: 1.65; color: #4a443a; word-break: keep-all; }
+.nb-empty { font-size: 13px; line-height: 1.6; color: #94897a; word-break: keep-all; }
+.nb-foot { margin-top: 26px; padding-top: 14px; border-top: 1px dashed #c9bfab; display: flex; justify-content: space-between; }
+
+/* 옆에 둘 자리가 없으면 서랍처럼 덮는다 */
+body:not(.nb-side) #notebook {
+  position: fixed; z-index: 120; right: 0; top: 0; bottom: 0; height: auto; max-height: none; width: min(400px, 100vw); border-radius: 0;
+  transform: translateX(104%); transition: transform .28s cubic-bezier(.2, .8, .2, 1); box-shadow: -20px 0 60px rgba(0, 0, 0, .5);
+}
+body:not(.nb-side).nb-open #notebook { transform: none; }
+body:not(.nb-side) .nb-shut { display: block; }
+body:not(.nb-side).nb-open #stage::after { content: ''; position: fixed; inset: 0; z-index: 110; background: rgba(0, 0, 0, .45); }

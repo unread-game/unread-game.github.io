@@ -1,0 +1,107 @@
+/* 문자, 전화, 메모, 사진. 목록과 말풍선의 기본 모양은 msgr.css 를 함께 쓴다. */
+.a2 { background: #fbf9f5; }
+.a2-empty { padding: 90px 18px; text-align: center; font-size: 13.5px; color: var(--sub); }
+.unsaved { flex: none; padding: 2px 6px; border-radius: 6px; background: #ece7dd; color: #7d776d; font-size: 10.5px; font-weight: 650; line-height: 1.35; letter-spacing: -.01em; white-space: nowrap; }
+.av-none { background: #dcd6cb; color: #fff; }
+.av-none svg { width: 60%; height: 60%; }
+.clip-btn { flex: none; min-height: 36px; padding: 0 15px; border-radius: 18px; background: var(--accent); color: #fff; font-size: 13.5px; font-weight: 700; text-align: center; transition: background .15s; }
+.clip-btn.is-on { background: #e6e0d5; color: #6d675e; }
+
+/* 필름 날짜 도장 */
+.film-stamp { display: block; color: #f6a840; line-height: 0; mix-blend-mode: screen; opacity: .88; filter: blur(.5px) drop-shadow(0 0 1.4px rgba(255, 150, 40, .55)); }
+.film-stamp svg { display: block; height: 1em; width: auto; overflow: visible; }
+
+/* ---------- 문자 ---------- */
+.ml-item.is-new .ml-bot span:first-child { color: var(--ink); }
+.ml-top .unsaved, .mr-title .unsaved { align-self: center; position: relative; top: 1px; }
+.mr-title .unsaved { font-size: 10.5px; color: #7d776d; }
+.sms-room .bub { max-width: 262px; user-select: text; }
+.sms-room .msg.in.first .bub { border-top-left-radius: 16px; }
+.sms-room .msg.in .bub { border-bottom-left-radius: 5px; }
+.sms-room .msg.out.first .bub { border-top-right-radius: 16px; }
+.sms-room .msg.out .bub { background: #d8e6f3; border-bottom-right-radius: 5px; }
+
+/* ---------- 전화 ---------- */
+.ph-dir { flex: none; width: 15px; height: 15px; color: var(--sub); }
+.ph-dir svg { display: block; width: 100%; height: 100%; stroke-width: 2.4; }
+.ph-dir.is-in { color: #3f86c9; }
+.ph-dir.is-out { color: var(--ok); }
+.ph-dir.is-miss, .ph-item.is-miss .ml-top b, .ph-item.is-miss .ml-top i, .ph-row.is-miss span { color: var(--danger); }
+.ph-item .ml-bot { gap: 5px; }
+.ph-item .ml-bot .unsaved { flex: none; font-size: 10.5px; color: #7d776d; }
+.ph-body { flex: 1; min-height: 0; padding-bottom: 24px; }
+.ph-top { display: flex; flex-direction: column; align-items: center; padding: 6px 18px 24px; }
+.ph-top h2 { margin: 14px 0 6px; font-size: 24px; font-weight: 750; letter-spacing: -.02em; }
+.ph-top p { font-size: 14px; color: var(--sub); }
+.ph-dial { margin-top: 20px; height: 46px; padding: 0 24px 0 20px; display: flex; align-items: center; gap: 8px; border-radius: 23px; background: var(--ok); color: #fff; font-size: 15px; font-weight: 700; transition: transform .1s; }
+.ph-dial:active { transform: scale(.97); }
+.ph-dial i { width: 18px; height: 18px; }
+.ph-dial svg { display: block; }
+.ph-list { margin: 0 14px; padding: 4px 6px 6px; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+.ph-day { padding: 13px 10px 4px; font-size: 12px; font-weight: 700; color: var(--sub); }
+.ph-row { width: 100%; min-height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 10px; border-radius: 11px; font-size: 14.5px; transition: background .12s; }
+.ph-row:hover { background: rgba(0, 0, 0, .03); }
+.ph-row time { margin-left: auto; font-size: 13px; color: var(--sub); }
+.ph-row.clipped { box-shadow: 0 0 0 2px var(--accent) inset; }
+.ph-row.picked { outline-offset: -2px; }
+
+/* ---------- 메모 ---------- */
+.mm-list { flex: 1; min-height: 0; padding: 4px 14px 24px; }
+.mm-card { display: block; width: 100%; margin-bottom: 10px; padding: 14px 16px 13px; border-radius: 16px; background: var(--card); box-shadow: 0 0 0 1px var(--line); transition: transform .1s; }
+.mm-card:active { transform: scale(.985); }
+.mm-t { display: flex; align-items: center; gap: 8px; }
+.mm-t b { flex: 1; min-width: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -.015em; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mm-pin { flex: none; width: 15px; height: 15px; color: #d99a1c; }
+.mm-pin svg { display: block; }
+.mm-p { margin-top: 4px; font-size: 13.5px; line-height: 1.5; color: #6f6a62; word-break: break-word; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.mm-card time { display: block; margin-top: 8px; font-size: 11.5px; color: var(--sub); }
+.app-head > .clip-btn { margin-left: auto; margin-right: -4px; }
+.mm-view { flex: 1; min-height: 0; padding: 8px 22px 48px; }
+.mm-view time { font-size: 12px; color: var(--sub); }
+.mm-view h2 { margin-top: 8px; font-size: 21px; font-weight: 750; letter-spacing: -.025em; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.mm-body { margin-top: 14px; font-size: 16px; line-height: 1.75; letter-spacing: -.01em; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; user-select: text; }
+
+/* ---------- 사진 ---------- */
+.ga-albums { flex: 1; min-height: 0; padding: 6px 18px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px 14px; align-content: start; }
+.ga-album { display: flex; flex-direction: column; min-width: 0; }
+.ga-cover { width: 100%; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: #ece7dd; margin-bottom: 9px; }
+.ga-cover img, .ga-th img { width: 100%; height: 100%; object-fit: cover; }
+.ga-cover.is-lock { display: grid; place-items: center; color: #8b867e; }
+.ga-cover.is-lock svg { width: 34px; height: 34px; stroke-width: 1.7; }
+.ga-album b { font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.ga-album span { margin-top: 1px; font-size: 12.5px; color: var(--sub); }
+.ga-body { flex: 1; min-height: 0; padding: 3px 0 24px; }
+.ga-month { padding: 18px 18px 9px; font-size: 15px; font-weight: 700; letter-spacing: -.01em; }
+.ga-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.ga-th { position: relative; aspect-ratio: 1; min-width: 0; overflow: hidden; background: #ece7dd; }
+.ga-th:focus-visible { outline-offset: -3px; }
+.ga-th.clipped::after { content: ''; position: absolute; inset: 0; box-shadow: 0 0 0 3px var(--accent) inset; }
+img.broken { visibility: hidden; }
+
+.pv { background: #0d0d0f; color: #f1eee8; }
+.pv .ic-btn { color: #f1eee8; }
+.pv .ic-btn:hover { background: rgba(255, 255, 255, .1); }
+.pv-count { font-size: 13.5px; font-weight: 600; color: #a9a59d; font-variant-numeric: tabular-nums; }
+.pv .pv-zoom { margin: 0 -10px 0 auto; }
+.pv-stage { flex: 1; min-height: 0; display: flex; overflow: hidden; touch-action: none; user-select: none; cursor: zoom-in; scrollbar-width: none; }
+.pv-stage::-webkit-scrollbar { display: none; }
+.pv-frame { position: relative; flex: none; margin: auto; opacity: 0; }
+.pv-frame.ready { opacity: 1; animation: fade-in .16s; }
+.pv-frame.ready.from-r { animation: pv-r .2s ease-out; }
+.pv-frame.ready.from-l { animation: pv-l .2s ease-out; }
+@keyframes pv-r { from { transform: translateX(40px); opacity: 0; } }
+@keyframes pv-l { from { transform: translateX(-40px); opacity: 0; } }
+.pv-frame img { width: 100%; height: 100%; object-fit: contain; -webkit-user-drag: none; }
+.pv-frame .film-stamp { position: absolute; right: 5%; bottom: 5%; pointer-events: none; }
+.is-zoom .pv-stage { overflow: auto; touch-action: pan-x pan-y; cursor: zoom-out; overscroll-behavior: contain; }
+.is-zoom .pv-panel { display: none; }
+.pv-panel { flex: none; padding: 14px 18px 16px; }
+.pv-date { font-size: 12.5px; color: #a9a59d; }
+.pv-cap { margin-top: 5px; min-height: 46px; max-height: 92px; overflow-y: auto; scrollbar-width: none; font-size: 15px; line-height: 1.55; letter-spacing: -.01em; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; }
+.pv-act { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+.pv-arrow { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, .1); transition: background .15s, opacity .15s; }
+.pv-arrow:hover { background: rgba(255, 255, 255, .18); }
+.pv-arrow:disabled { opacity: .25; cursor: default; }
+.pv-arrow svg { width: 20px; height: 20px; }
+.pv .clip-btn { min-width: 132px; min-height: 42px; border-radius: 21px; }
+.pv .clip-btn.is-on { background: #35353b; color: #d6d2ca; }
