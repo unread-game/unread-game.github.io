@@ -116,11 +116,11 @@ time { color: #999; font: 10px Verdana, Tahoma, sans-serif; margin-left: 4px; }
 .lockf input, .findf input { border: 1px solid #9fb0c8; padding: 4px 6px; font: 13px Gulim, '굴림', sans-serif; margin-right: 6px; width: 180px; }
 .lockf input { width: 90px; letter-spacing: 4px; text-align: center; }
 .hint-l, .fq { background: #f3f6fc; border: 1px dotted #9fb0c8; padding: 4px 8px; display: inline-block; margin: 4px 0 8px !important; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.thumb { background: #fff; border: 1px solid #c5cde0; padding: 5px; text-align: left; display: flex; flex-direction: column; gap: 3px; color: #555; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.thumb { min-width: 0; overflow: hidden; background: #fff; border: 1px solid #c5cde0; padding: 5px; text-align: left; display: flex; flex-direction: column; gap: 3px; color: #555; }
 .thumb:hover { border-color: #f08a1c; }
 .thumb img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #ddd; }
-.thumb span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .thumb time { margin: 0; }
+.thumb span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; align-self: stretch; min-width: 0; max-width: 100%; } .thumb time { margin: 0; }
 .thumb.wide { flex-direction: row; align-items: center; gap: 10px; width: 100%; } .thumb.wide img { width: 150px; flex: none; }
 .ph-i { background: #222; text-align: center; min-height: 120px; } .ph-i img { max-width: 100%; display: block; margin: 0 auto; }
 .ph-c { font-size: 13px; font-weight: bold; margin: 8px 0 2px; color: #333; } .ph-m { color: #999; margin: 0 0 6px; font-size: 11px; }
@@ -209,7 +209,7 @@ time { color: #999; font: 10px Verdana, Tahoma, sans-serif; margin-left: 4px; }
   .bx-h { padding: 6px 8px; } .bx-b { padding: 9px; }
   .more { font-size: 12.5px !important; padding: 4px 0 4px 8px; }
   .two { flex-direction: column; gap: 0; }
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .thumb.wide img { width: 110px; }
   time { font-size: 11px; } .lock { font-size: 11px; }
   .gb-x, .nt p, .ph-c { font-size: 14.5px; } .nt .gb-h { font-size: 13px; } .en h4 { font-size: 14px; }
